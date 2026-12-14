@@ -6,8 +6,8 @@ status: stable
 tags: [models, reasoning, thinking, cli, mcp, spi]
 generated:
   by: process:harness-detection
-  at: "2026-12-14T08:10:00Z"
-stale_after: "2027-06-14T08:10:00Z"
+  at: "2026-12-14T08:12:18Z"
+stale_after: "2027-06-14T08:12:18Z"
 ---
 
 # Model discovery for pickers and integrations
@@ -30,13 +30,13 @@ The CLI prints JSON. The MCP tool `hd_list_models` returns the same snapshot in 
 
 ## Harness icons
 
-Version 0.5.0 adds the optional `harness-icons` feature. Ask your harness to show cached model choices with dark-theme icons.
+Harness Detection 0.5.0 adds the optional `harness-icons` feature. Ask your harness to show cached model choices with dark-theme icons.
 
 ```sh
 node scripts/harness-detection.mjs models --mode cache-only --icons dark
 ```
 
-Send `{"mode":"cache-only","icons":"dark"}` to `hd_list_models` or use the same object as SPI `list-models` params. Choose `light` or `dark` for the current theme. Omit `icons` to keep the original compact result. The option works in every discovery mode.
+Send `{"mode":"cache-only","icons":"dark"}` to `hd_list_models` or use the same object as SPI `list-models` params. Choose `light` or `dark` for the current theme. For releases before 0.5.0, omit `icons`. Omitting it also keeps current responses compact. The option works in every discovery mode.
 
 Each `harnesses[]` row can carry one `icon`. It belongs to the harness or local runtime. Models from other providers on that route share the harness icon.
 
