@@ -18,7 +18,8 @@
         "echo-suppression",
         "scan",
         "discover-unknown",
-        "list-models"
+        "list-models",
+        "harness-icons"
       ],
       "transports": [
         "state",
