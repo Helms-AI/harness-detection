@@ -17,7 +17,8 @@
         "watch-events",
         "echo-suppression",
         "scan",
-        "discover-unknown"
+        "discover-unknown",
+        "list-models"
       ],
       "transports": ["state", "exec"]
     }

@@ -1,5 +1,9 @@
 # Documentation Log
 
+## 2026-12-14
+
+- Added [model discovery](reference/models.md) with per-model effort choices, an on-demand cache and matching Node, CLI, MCP and Harness SPI interfaces. Documented the regression coverage gate.
+
 ## 2026-12-13
 
 - Updated GitHub links and setup examples for the repositories now owned by Helms-AI. The installed marketplace alias remains `ryanhelms`.
