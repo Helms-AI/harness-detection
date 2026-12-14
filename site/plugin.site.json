@@ -1,7 +1,7 @@
 {
   "name": "harness-detection",
   "displayName": "Harness Detection",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "headline": "Find the coding tools on your machine",
   "summary": "See which coding tools are installed, which models they report and which reasoning settings each model supports.",
   "marketplace": "Helms-AI/marketplace",
@@ -88,6 +88,11 @@
     }
   ],
   "releases": [
+    {
+      "version": "0.4.0",
+      "date": "2026-12-14",
+      "summary": "Discover installed harnesses, model routes and per-model reasoning levels and defaults through the CLI, MCP, Node API and Harness SPI. Reuse cached results or refresh metadata on demand."
+    },
     {
       "version": "0.3.2",
       "date": "2026-12-12",

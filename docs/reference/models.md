@@ -6,13 +6,15 @@ status: stable
 tags: [models, reasoning, thinking, cli, mcp, spi]
 generated:
   by: process:harness-detection
-  at: "2026-12-14T07:35:00Z"
-stale_after: "2027-06-14T07:35:00Z"
+  at: "2026-12-14T07:54:00Z"
+stale_after: "2027-06-14T07:54:00Z"
 ---
 
 # Model discovery for pickers and integrations
 
-Ask your harness to show installed coding tools and cached model choices without starting a probe.
+Harness Detection 0.4.0 introduces model discovery. The CLI, MCP, Node API and Harness SPI all return version 1 of the model snapshot.
+
+To open a picker immediately, read installed coding tools and cached model choices without starting a probe.
 
 ```sh
 node scripts/harness-detection.mjs models --mode cache-only

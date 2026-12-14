@@ -2,6 +2,8 @@
 
 ## 2026-12-14
 
+- [Version 0.4.0](index.md) — Discover installed harnesses, model routes and per-model reasoning levels and defaults through the CLI, MCP, Node API and Harness SPI. Reuse cached results or refresh metadata on demand.
+
 - Added [model discovery](reference/models.md) with per-model effort choices, an on-demand cache and matching Node, CLI, MCP and Harness SPI interfaces. Documented the regression coverage gate.
 
 ## 2026-12-13
