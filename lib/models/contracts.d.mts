@@ -50,7 +50,7 @@ export interface Model {
   readonly effort: Effort;
 }
 export type Source = 'codex.debug.models' | 'claude.initialize' | 'gemini.list-models'
-  | 'kiro.list-models' | 'opencode.model.list' | 'opencode.models'
+  | 'agy.models' | 'kiro.list-models' | 'opencode.model.list' | 'opencode.models'
   | 'pi.get_available_models' | 'pi.list-models' | 'ollama.tags' | 'lms.ls';
 export type Failure = 'timeout' | 'output-limit' | 'invalid-response' | 'failed' | 'offline';
 export interface Inventory {

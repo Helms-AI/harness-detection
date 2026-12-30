@@ -426,3 +426,43 @@ test('local metadata distinguishes non-chat tasks and rejects invalid cached cap
   const rows = [{enabled:true,modelID:'x',providerID:'one',capabilities:{tools:true,output:['text']}}];
   assert.equal(normalize('opencode.model.list',{ok:true,value:JSON.stringify({data:rows})}).models[0]?.capabilities.kind,'chat');
 });
+
+test('Antigravity shares exact CLI choices with SPI and cached picker without a prompt', async t => {
+  const { env, root } = sandbox(t);
+  const ids = ['gemini-4-neon-xhigh', 'gemini-pro-orchestrator', 'claude-opus-5-5-low', 'gpt-oss-120b'];
+  const rows = [...ids, ids[0]].map(id => id + '\tModel (High)').join('\r\n');
+  executable(path.join(env.PATH, 'agy'), fake + 'console.error("Fetching available models..."); console.log(' + JSON.stringify(rows) + ')');
+  const params = { harnessIds: ['antigravity'], mode: 'refresh' };
+  const wire = JSON.parse(invoke(env, [spi], JSON.stringify({ op: 'list-models', id: 'agy', params })));
+  /** @type {import('../lib/models/contracts.mjs').HarnessModels} */
+  const row = wire.result.harnesses[0];
+  assert.equal(row.status, 'reported');
+  assert.equal(row.source, 'agy.models');
+  assert.deepEqual(row.models.map(({ id }) => id), ids);
+  const rpc = { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'hd_list_models',
+    arguments: { harness_ids: params.harnessIds, mode: 'cache-only', view: 'picker' } } };
+  /** @type {import('../lib/models/contracts.mjs').PickerRow} */
+  const picker = JSON.parse(invoke(env, [cli, 'mcp'], JSON.stringify(rpc) + '\n')).result.structuredContent.harnesses[0];
+  assert.equal(picker.freshness, 'cached');
+  assert.equal(picker.providers[0]?.name, 'Google Antigravity');
+  assert.deepEqual(picker.models.map(m => [m.routeId, m.capabilities.kind]), ids.map(id => ['antigravity||' + id + '|', 'chat']));
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(root, 'calls'), 'utf8')), { args: ['models'], input: '' });
+});
+
+test('Antigravity fails closed on absent, signed-out, failed or malformed listings', async t => {
+  const { env } = sandbox(t);
+  const read = async () => (await listModels({ harnessIds: ['antigravity'], mode: 'refresh' }, { env })).harnesses[0];
+  assert.equal((await read())?.reason, 'no-cli');
+  for (const [body, status, reason] of [
+    ['console.error("Not signed in"); process.exit(1)', 'signed-out', null],
+    ['console.error("private"); process.exit(1)', 'unavailable', 'failed'],
+    ['console.log("Error: private")', 'unavailable', 'invalid-response'],
+    ['console.log("sk-private\\tName")', 'unavailable', 'invalid-response'],
+    ['console.log("")', 'unreported', null],
+  ]) {
+    executable(path.join(env.PATH, 'agy'), fake + body);
+    const row = await read();
+    assert.deepEqual([row?.status, row?.reason, row?.models], [status, reason, []]);
+    assert.doesNotMatch(JSON.stringify(row), /private/);
+  }
+});
