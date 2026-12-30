@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "harness-detection": {
+    "hd": {
       "command": "node",
       "args": ["${PLUGIN_ROOT}/scripts/harness-detection.mjs", "mcp"]
     }

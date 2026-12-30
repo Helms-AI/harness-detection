@@ -4,42 +4,42 @@
     {
       "path": ".claude-plugin/plugin.json",
       "owner": "shared",
-      "sha256": "ec3fb3e3fd71f06c0ba8eda6683e85db22d7388bfd7b5badcdd93e28ba975842"
+      "sha256": "6c74cf9ce5e1c6fbba2b9c66ee7d068c9cff2e30cbea931104f2e8e7140fd632"
     },
     {
       "path": ".codex-plugin/plugin.json",
       "owner": "shared",
-      "sha256": "4f6c45ed4ae1bc857171d611fd15ecefae184cda3db9cda73ed4db6b95699f30"
+      "sha256": "fe11c5b3faca54cb16ccb98ef014a20c226dc5360a1cc29092e44ac660b4aabc"
     },
     {
       "path": ".antigravity-plugin/plugin.json",
       "owner": "shared",
-      "sha256": "4c58729e01f90a83d987ff41ac081b980c91fc9bc0df00cb598a10a1d8910c45"
+      "sha256": "c892b1e4ba0782711cf7c51f2541a5254d449beffeee94a6adb6212fae2c05ac"
     },
     {
       "path": "capabilities.json",
       "owner": "shared",
-      "sha256": "4855f542c3dbfe26c5f0cc61be985df4a497d3fe2cfda92194a38cd54557af38"
+      "sha256": "44712f9f62c7b1e363e89f6ccb33de98e325a2a8267a12f5a5001e4e1c025d00"
     },
     {
       "path": "package.json",
       "owner": "shared",
-      "sha256": "92293dfb9a01f046d9b1a9599da752f576959347bffe6d87aba97e937d36d163"
+      "sha256": "83511acf7d7d99c03aaef0d3a2d9fb4c66d865f827c4280c6616246565d8a02d"
     },
     {
       "path": "package-lock.json",
       "owner": "shared",
-      "sha256": "f21954ba1eb6971650ed2e056dd9abb33c67e5db68b5cd6bc2d4631c895f8dcb"
+      "sha256": "b2f751590f3e3e709993aeae199294a8e5ea1d09aa79f8880fc8be7dada0d4d2"
     },
     {
       "path": "site/package.json",
       "owner": "shared",
-      "sha256": "36f23f06123cffb0c039491a2fa5f1e181100078b244e5acaef8858cf89753cd"
+      "sha256": "ba71357a66301a90bd8bdb1cac1c12e288be1ee3a7714bc93a9ebc720ba4e9e3"
     },
     {
       "path": "site/package-lock.json",
       "owner": "shared",
-      "sha256": "d056d2a734b016c1f00040ff019f5140299e6293fa6d5c34fa479346390bd7e0"
+      "sha256": "3bad3c0038eec631029a02ec23b9e76675a57786c1536aebf3d2fb4b1d9ae802"
     },
     {
       "path": "vendor.json",
@@ -94,7 +94,7 @@
     {
       "path": "site/plugin.site.json",
       "owner": "shared",
-      "sha256": "bffa409ca305492da27885c26e05eceddce1e73549823e866b73be53d6c083e7"
+      "sha256": "ea52dfdbd90e33aee895fed19ef6096d28f4bd37fa83b47645e13b9c66be067b"
     },
     {
       "path": "docs/index.md",

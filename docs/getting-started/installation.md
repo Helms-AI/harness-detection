@@ -6,8 +6,8 @@ status: stable
 tags: [quickstart, install, claude, codex, antigravity]
 generated:
   by: harness-detection/0.1.0
-  at: "2026-12-14T07:35:00Z"
-stale_after: "2027-06-14T07:35:00Z"
+  at: "2026-12-30T21:48:00Z"
+stale_after: "2027-06-30T21:48:00Z"
 ---
 
 # Installation & Quickstart
@@ -32,6 +32,10 @@ codex plugin marketplace add https://github.com/Helms-AI/marketplace
 ### Google Antigravity
 
 Copy `plugins/harness-detection` from `Helms-AI/marketplace` into `~/.gemini/config/plugins/harness-detection`, or link a local checkout via `npm run dev:antigravity -- on`. Native `.antigravity-plugin/plugin.json`, `mcp_config.json`, and `hooks.json` are bundled.
+
+Starting in 0.8.1, Antigravity uses the MCP server key `hd` to keep tool names within its 64-character limit. If you reference fully qualified tools, replace `mcp_harness-detection_harness-detection_` with `mcp_harness-detection_hd_`. The tool names themselves, such as `hd_list_models`, stay the same.
+
+From a source checkout, run `npm run validate`. With both CLIs installed, Claude validates the complete vendor package and Antigravity strictly validates the same runtime without Claude’s `.mcp.json` and `hooks/hooks.json`. The checkout’s `AGENTS.md` is outside the plugin package.
 
 ## 2. Automatic SessionStart Bootstrap
 
