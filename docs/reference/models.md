@@ -6,8 +6,8 @@ status: stable
 tags: [models, reasoning, thinking, cli, mcp, spi]
 generated:
   by: process:harness-detection
-  at: "2026-12-14T17:51:00Z"
-stale_after: "2027-06-14T17:51:00Z"
+  at: "2026-12-30T21:35:00Z"
+stale_after: "2027-06-30T21:35:00Z"
 ---
 
 # Model discovery for pickers and integrations
@@ -27,6 +27,8 @@ node scripts/harness-detection.mjs models --harnesses codex,pi --mode refresh
 ```
 
 The CLI prints JSON. By default the MCP tool `hd_list_models` returns the same snapshot in `structuredContent` and as JSON text in `content[0].text`. Its arguments for the second example are `{"harness_ids":["codex","pi"],"mode":"refresh"}`. Set `HARNESS_DETECTION_NO_AUTOSTART=1` when launching the stdio server if you only need on-demand reads and want to skip the existing watcher bootstrap.
+
+From 0.8.0, use `{"harnessIds":["antigravity"],"mode":"refresh"}` with `harness-discovery@1` operation `list-models` to refresh only Antigravity. Read the same choices with `hd_list_models` using `{"view":"picker","harness_ids":["antigravity"],"mode":"cache-only"}`. The list depends on the signed-in account. Keep Gemini, Claude and GPT IDs on the Antigravity route whenever listed.
 
 ## Compact MCP views
 
@@ -140,6 +142,7 @@ Each `effort` has `status` (`reported`, `unsupported` or `unreported`), `values[
 | Codex | Debug model catalog, filtered to list visibility. Reasoning levels and default come from that model. |
 | Claude Code | Safe-mode initialize control response with user settings, hooks disabled, strict MCP configuration, no tools, no slash commands and no session persistence. Preserves aliases and reported resolutions. |
 | Gemini CLI and Kiro CLI | JSON lists. No effort values are synthesized. |
+| Google Antigravity | Run `agy models` and keep the first tab-separated field as the exact chat ID. Effort suffixes stay in the ID. The CLI reports no separate effort choices. |
 | OpenCode | Standalone plugin inventory first. Only an explicit empty inventory permits user configuration. Otherwise isolate the config directory. Keep enabled provider/model pairs, separate variants and recognize only explicit effort labels. A plain model list can supply routes without effort data. |
 | Pi | Extension-free, tool-free, session-free RPC model inventory. The installed Pi AI helper computes supported thinking levels for each runtime row. Missing helpers leave choices unknown. The text list is a fallback. |
 | Ollama and LM Studio | Local sources are distinct from harness routes. Ollama reads running loopback tags and requests metadata from `/api/show` for up to 32 tags, four at a time within the shared deadline. Tags remain visible if metadata is unavailable. LM Studio lists disk models only after its daemon reports running. Neither engine is started by discovery. |

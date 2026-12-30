@@ -1,5 +1,9 @@
 # Documentation Log
 
+## 2026-12-30
+
+- [Version 0.8.0](reference/models.md) — Discover Antigravity chat models with `agy models` and preserve exact IDs in cached pickers.
+
 ## 2026-12-14
 
 - Version 0.7.1 uses the `helms-ai` marketplace name in install commands. The catalog was renamed from `ryanhelms`.
