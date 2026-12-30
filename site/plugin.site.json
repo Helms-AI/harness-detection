@@ -1,7 +1,7 @@
 {
   "name": "harness-detection",
   "displayName": "Harness Detection",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "headline": "Find the coding tools on your machine",
   "summary": "See which coding tools are installed, which models they report and which reasoning settings each model supports.",
   "marketplace": "Helms-AI/marketplace",
@@ -29,7 +29,7 @@
       "label": "Google Antigravity",
       "harnessPrompt": "Copy the Harness Detection plugin from this marketplace checkout to ~/.gemini/config/plugins/harness-detection for Antigravity.",
       "command": "cp -R plugins/harness-detection ~/.gemini/config/plugins/harness-detection",
-      "note": "Ships native .antigravity-plugin/plugin.json, mcp_config.json, and hooks.json."
+      "note": "Antigravity uses the hd MCP server key and reads hooks from hooks.json."
     }
   ],
   "capabilities": [
@@ -88,6 +88,11 @@
     }
   ],
   "releases": [
+    {
+      "version": "0.8.1",
+      "date": "2026-12-30",
+      "summary": "Shorten the Antigravity MCP server key to hd and strictly validate native plugin files."
+    },
     {
       "version": "0.8.0",
       "date": "2026-12-30",

@@ -15,6 +15,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync, spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { validateAntigravity } from './validate-antigravity.mjs';
 
 const REPO_ROOT = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 
@@ -152,7 +153,9 @@ export function buildCodexCommand(
   const meta = loadPluginMeta(repoRoot);
   const args = [];
   const servers = meta.mcpConfig?.mcpServers ?? {};
-  for (const [serverName, cfg] of Object.entries(servers)) {
+  for (const [key, cfg] of Object.entries(servers)) {
+    // Codex uses the published launcher name even when Antigravity abbreviates it.
+    const serverName = key === 'hd' && meta.name === 'harness-detection' ? meta.name : key;
     if (!cfg || !cfg.command) continue;
     const cmd = expandPluginRoot(cfg.command, repoRoot);
     const serverArgs = Array.isArray(cfg.args)
@@ -485,30 +488,9 @@ export async function runCheck(repoRoot = REPO_ROOT, { skipTest = false, env = p
     checks.push({ name: 'claude-validate', ok: true, skipped: true, reason: 'claude CLI not found' });
   }
 
-  // 5. Antigravity validation (multi-tool filtered per Antigravity CI docs)
+  // 5. Validate the native Antigravity runtime with warnings treated as errors.
   if (commandExists('agy')) {
-    const res = spawnSync('agy', ['plugin', 'validate', '--json', repoRoot], {
-      cwd: repoRoot,
-      env,
-      encoding: 'utf8',
-    });
-    let agyOk = res.status === 0;
-    let findings = [];
-    try {
-      const parsed = JSON.parse(res.stdout);
-      const manifest = parsed.manifest;
-      findings = (parsed.findings ?? []).filter(
-        (f) =>
-          f.severity === 'error' ||
-          (f.severity === 'warning' &&
-            !['.mcp.json', 'mcp.json', 'AGENTS.md'].includes(f.file) &&
-            (f.file !== 'plugin.json' || manifest === 'plugin.json')),
-      );
-      agyOk = findings.length === 0;
-    } catch {
-      // fall back to exit code
-    }
-    checks.push({ name: 'antigravity-validate', ok: agyOk, findings });
+    checks.push(validateAntigravity({ repoRoot, output: meta.vendor?.output ?? [], env }));
   } else {
     checks.push({ name: 'antigravity-validate', ok: true, skipped: true, reason: 'agy CLI not found' });
   }
