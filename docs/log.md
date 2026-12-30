@@ -2,6 +2,8 @@
 
 ## 2026-12-30
 
+- [Version 0.8.1](getting-started/installation.md) — Shorten the Antigravity MCP server key to `hd` and strictly validate native plugin files.
+
 - [Version 0.8.0](reference/models.md) — Discover Antigravity chat models with `agy models` and preserve exact IDs in cached pickers.
 
 ## 2026-12-14
