@@ -12,6 +12,7 @@ import { expandHome, loadConfig, resolveDetectionHome, resolveHomeDir, sanitizeI
 import { getDetectedHarnesses, readHarnessRegistry, readWorkspaceHarnesses, resolveSharedDetectionHome } from '../lib/reader.mjs';
 import { auditReposForHarnessDetection, scanSingleRepoForDetection } from '../lib/repo-auditor.mjs';
 import { scanSystem, scanWorkspace, probeHarness } from '../lib/scanner.mjs';
+import { listModels } from '../lib/models/index.mjs';
 import { findExecutableOnPath, remapPathUnderConfigOverride } from '../lib/models/installation.mjs';
 import { executable, sandbox, write } from './sandbox.mjs';
 
@@ -84,6 +85,39 @@ test('reader isolation, broken files, alternate homes and bounded event retentio
   assert.equal(writeSuppressionToken('', { env }).owner, 'consumer');
   assert.ok(isPathSuppressed(root, { env }));
   assert.ok(saveConfig(loadConfig(env), env).watcher);
+});
+
+test('Copilot scanner and model inventory distinguish profile evidence from the CLI without executing it', async t => {
+  const { env, root } = sandbox(t);
+  const desc = loadMergedCatalog({ env }).byId.get('copilot');
+  const probe = () => probeHarness(desc, { env, skipVersionExec: true });
+  const inventory = async () => (await listModels({ harnessIds: ['copilot'], mode: 'cache-only' }, { env })).harnesses[0];
+  assert.equal(probe().detected, false);
+  assert.equal((await inventory())?.installation, 'absent');
+  fs.mkdirSync(path.join(root, '.config/github-copilot'), { recursive: true });
+  assert.equal(probe().confidence, 'medium');
+  assert.equal((await inventory())?.installation, 'config-only');
+  fs.rmdirSync(path.join(root, '.config/github-copilot'));
+  env.COPILOT_HOME = path.join(root, 'profile');
+  const settings = write(path.join(env.COPILOT_HOME, 'settings.json'));
+  const config = probe();
+  assert.equal(config.confidence, 'medium');
+  assert.equal(config.category, 'hybrid');
+  assert.equal(config.paths.configDir?.path, env.COPILOT_HOME);
+  assert.equal(config.paths.settingsFiles[0]?.path, settings);
+  assert.equal(config.paths.settingsFiles[0]?.exists, true);
+  assert.equal((await inventory())?.installation, 'config-only');
+  const target = executable(path.join(root, 'local/bin/copilot'), 'require("node:fs").writeFileSync(process.env.HOME + "/invoked", "")');
+  const bin = path.join(env.PATH, 'copilot');
+  fs.symlinkSync(target, bin);
+  const cli = probe();
+  assert.equal(cli.confidence, 'high');
+  assert.deepEqual(cli.binaries, [{ name: 'copilot', path: bin, resolvedPath: fs.realpathSync(target), version: null }]);
+  const row = await inventory();
+  assert.equal(row?.installation, 'cli');
+  assert.deepEqual(row?.binaries, ['copilot']);
+  assert.equal(row?.configured, true);
+  assert.equal(fs.existsSync(path.join(root, 'invoked')), false);
 });
 
 test('scanner extracts only MCP names, watches targeted config overrides and emits file changes', t => {

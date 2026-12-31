@@ -1,7 +1,7 @@
 {
   "name": "harness-detection",
   "displayName": "Harness Detection",
-  "version": "0.8.1",
+  "version": "0.9.0",
   "headline": "Find the coding tools on your machine",
   "summary": "See which coding tools are installed, which models they report and which reasoning settings each model supports.",
   "marketplace": "Helms-AI/marketplace",
@@ -56,7 +56,7 @@
     {
       "kind": "mcp",
       "name": "harness-detection",
-      "summary": "Group choices by provider, filter chat models by capability and request reasoning options and missing icons in one hd_list_models call."
+      "summary": "Use hd_list_models to group chat models by provider, including GitHub Copilot CLI, and request capabilities, reasoning options and missing icons."
     }
   ],
   "quickstart": [
@@ -88,6 +88,11 @@
     }
   ],
   "releases": [
+    {
+      "version": "0.9.0",
+      "date": "2026-12-31",
+      "summary": "Discover GitHub Copilot CLI models and preserve their exact selectors, reasoning effort choices and defaults in cached pickers."
+    },
     {
       "version": "0.8.1",
       "date": "2026-12-30",

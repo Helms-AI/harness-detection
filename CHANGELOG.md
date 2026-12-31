@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.0 (2026-12-31)
+
+- Discover GitHub Copilot CLI models and preserve their exact selectors, reasoning effort choices and defaults in cached pickers.
+
 ## 0.8.1 (2026-12-30)
 
 - Shorten the Antigravity MCP server key to `hd` and strictly validate native plugin files.
