@@ -1,6 +1,6 @@
 {
   "catalogVersion": "1.0.0",
-  "updatedAt": "2026-12-11T00:00:00Z",
+  "updatedAt": "2026-12-31T00:00:00Z",
   "source": "https://raw.githubusercontent.com/Helms-AI/harness-detection/main/catalog/harnesses.json",
   "harnesses": [
     {
@@ -254,8 +254,8 @@
       "displayName": "GitHub Copilot",
       "vendor": "GitHub",
       "homepage": "https://github.com/features/copilot",
-      "category": "ide-extension",
-      "envOverrides": {},
+      "category": "hybrid",
+      "envOverrides": { "configDir": ["COPILOT_HOME"] },
       "binaries": [{ "name": "copilot", "versionArgs": ["--version"] }],
       "apps": { "darwin": [], "linux": [], "win32": [] },
       "globalPaths": {
@@ -268,7 +268,7 @@
         "pluginsDirs": [],
         "mcpConfigFiles": ["~/.copilot/mcp-config.json"],
         "hooksFiles": [],
-        "settingsFiles": ["~/.copilot/config.json"]
+        "settingsFiles": ["~/.copilot/settings.json", "~/.copilot/config.json"]
       },
       "projectPaths": {
         "markers": [".github/copilot-instructions.md", ".github/instructions"],

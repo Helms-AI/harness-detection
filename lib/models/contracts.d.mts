@@ -49,7 +49,7 @@ export interface Model {
   readonly variants: readonly string[];
   readonly effort: Effort;
 }
-export type Source = 'codex.debug.models' | 'claude.initialize' | 'gemini.list-models'
+export type Source = 'codex.debug.models' | 'claude.initialize' | 'gemini.list-models' | 'copilot.models.list'
   | 'agy.models' | 'kiro.list-models' | 'opencode.model.list' | 'opencode.models'
   | 'pi.get_available_models' | 'pi.list-models' | 'ollama.tags' | 'lms.ls';
 export type Failure = 'timeout' | 'output-limit' | 'invalid-response' | 'failed' | 'offline';
@@ -106,6 +106,7 @@ export interface Evidence {
   readonly configured: boolean;
 }
 export interface ProcessRequest {
+  readonly rpc?: 'models.list';
   readonly command: string;
   readonly args: readonly string[];
   readonly input?: string;
@@ -116,6 +117,7 @@ export interface ProcessRequest {
 export type Outcome<T> = { ok: true; value: T } | { ok: false; reason: Failure | 'signed-out' };
 export type Run = (args: readonly string[], input?: string, command?: string) => Promise<Outcome<string>>;
 export interface Adapter {
+  readonly rpc?: 'models.list';
   readonly binary: string;
   readonly source: Source;
   readonly args: readonly string[];
