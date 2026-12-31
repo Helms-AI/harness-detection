@@ -1,5 +1,9 @@
 # Documentation Log
 
+## 2026-12-31
+
+- [Version 0.9.0](reference/models.md#github-copilot-cli) — Discover GitHub Copilot CLI models and preserve their exact selectors, reasoning effort choices and defaults in cached pickers.
+
 ## 2026-12-30
 
 - [Version 0.8.1](getting-started/installation.md) — Shorten the Antigravity MCP server key to `hd` and strictly validate native plugin files.

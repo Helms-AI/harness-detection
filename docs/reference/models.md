@@ -6,8 +6,8 @@ status: stable
 tags: [models, reasoning, thinking, cli, mcp, spi]
 generated:
   by: process:harness-detection
-  at: "2026-12-30T21:35:00Z"
-stale_after: "2027-06-30T21:35:00Z"
+  at: "2026-12-31T08:45:00Z"
+stale_after: "2027-06-30T08:45:00Z"
 ---
 
 # Model discovery for pickers and integrations
@@ -29,6 +29,14 @@ node scripts/harness-detection.mjs models --harnesses codex,pi --mode refresh
 The CLI prints JSON. By default the MCP tool `hd_list_models` returns the same snapshot in `structuredContent` and as JSON text in `content[0].text`. Its arguments for the second example are `{"harness_ids":["codex","pi"],"mode":"refresh"}`. Set `HARNESS_DETECTION_NO_AUTOSTART=1` when launching the stdio server if you only need on-demand reads and want to skip the existing watcher bootstrap.
 
 From 0.8.0, use `{"harnessIds":["antigravity"],"mode":"refresh"}` with `harness-discovery@1` operation `list-models` to refresh only Antigravity. Read the same choices with `hd_list_models` using `{"view":"picker","harness_ids":["antigravity"],"mode":"cache-only"}`. The list depends on the signed-in account. Keep Gemini, Claude and GPT IDs on the Antigravity route whenever listed.
+
+## GitHub Copilot CLI
+
+Starting in 0.9.0, call `harness-discovery@1` operation `list-models` with `{"harnessIds":["copilot"],"mode":"refresh"}` to refresh only GitHub Copilot. Read the same cache through `hd_list_models` with `{"view":"picker","harness_ids":["copilot"],"mode":"cache-only","include_effort":true}`.
+
+The probe sends one `models.list` request to the installed CLI over JSON-RPC stdio. It opens no chat session and sends no prompt. It keeps the exact CLI selector on the Copilot route, including aliases such as `auto` when listed. Decision models and models disabled by policy are excluded. Effort choices and defaults come from each model. A default appears only when it matches a reported choice.
+
+Without a CLI, the result is `unavailable` with `no-cli` even if an editor is configured. An explicit login failure returns `signed-out`. A denied request returns `unavailable`, and an empty catalog returns `unreported`. After signing in or switching accounts, use `refresh` to replace the cached result for the current profile.
 
 ## Compact MCP views
 
@@ -140,6 +148,7 @@ Each `effort` has `status` (`reported`, `unsupported` or `unreported`), `values[
 | Source | Native metadata and limits |
 | --- | --- |
 | Codex | Debug model catalog, filtered to list visibility. Reasoning levels and default come from that model. |
+| GitHub Copilot | The [CLI probe](#github-copilot-cli) reads chat IDs, reasoning effort, context limits, vision and tool calling. A custom `COPILOT_HOME` selects a separate cache. |
 | Claude Code | Safe-mode initialize control response with user settings, hooks disabled, strict MCP configuration, no tools, no slash commands and no session persistence. Preserves aliases and reported resolutions. |
 | Gemini CLI and Kiro CLI | JSON lists. No effort values are synthesized. |
 | Google Antigravity | Run `agy models` and keep the first tab-separated field as the exact chat ID. Effort suffixes stay in the ID. The CLI reports no separate effort choices. |

@@ -5,9 +5,9 @@ description: Real-time coding-agent harness discovery plugin writing an atomic ~
 status: stable
 tags: [overview, architecture, registry, watchers, harnesses]
 generated:
-  by: harness-detection/0.2.0
-  at: "2026-12-14T07:35:00Z"
-stale_after: "2027-06-14T07:35:00Z"
+  by: process:harness-detection
+  at: "2026-12-31T08:45:00Z"
+stale_after: "2027-06-30T08:45:00Z"
 ---
 
 # Harness Detection Overview
@@ -19,7 +19,8 @@ stale_after: "2027-06-14T07:35:00Z"
 Out of the box, Harness Detection probes and tracks capabilities for **16 coding-agent harnesses**:
 
 - **Core multi-harness platforms:** Claude Code (`claude`), OpenAI Codex (`codex`), Google Antigravity (`antigravity`), Gemini CLI (`gemini-cli`)
-- **AI IDEs & extensions:** Cursor (`cursor`), GitHub Copilot (`copilot`), Windsurf (`windsurf`), Cline (`cline`), Roo Code (`roo-code`), Continue (`continue`), Kiro / Amazon Q (`kiro`), Zed AI (`zed`)
+- **AI IDEs & extensions:** Cursor (`cursor`), Windsurf (`windsurf`), Cline (`cline`), Roo Code (`roo-code`), Continue (`continue`), Kiro / Amazon Q (`kiro`), Zed AI (`zed`)
+- **CLI and editor integration:** GitHub Copilot (`copilot`)
 - **Agent CLIs:** OpenCode (`opencode`), Aider (`aider`), Goose (`goose`), Sourcegraph Amp (`amp`)
 
 The catalog merges definitions in order of precedence (`bundled < catalog-cache.json < static SPI contributions < custom-harnesses/*.json`), backed by heuristic unknown-harness scanning (`hd_discover_unknown`), prompt-driven registration (`hd_register_harness`), and remote catalog sync (`hd_catalog_update`).
@@ -27,6 +28,8 @@ The catalog merges definitions in order of precedence (`bundled < catalog-cache.
 ## Model selection
 
 Use [model discovery](../reference/models.md) for fresh installation evidence, model routes and per-model reasoning choices. Registry and watcher scans do not start model probes.
+
+GitHub Copilot uses `COPILOT_HOME` or `~/.copilot` for its CLI profile. The scanner recognizes both `settings.json` and the older `config.json`. An editor configuration under `~/.config/github-copilot` also counts as configuration evidence. Model discovery requires the `copilot` executable on `PATH`.
 
 ## Privacy & Security Boundary
 
