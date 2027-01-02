@@ -1,5 +1,9 @@
 # Documentation Log
 
+## 2027-01-01
+
+- [Version 0.10.0](reference/models.md#apples-on-device-models) — Find Apple's on-device models on a Mac: the chat model and the two text search models, each listed only when it is ready to use.
+
 ## 2026-12-31
 
 - [Version 0.9.0](reference/models.md#github-copilot-cli) — Discover GitHub Copilot CLI models and preserve their exact selectors, reasoning effort choices and defaults in cached pickers.
