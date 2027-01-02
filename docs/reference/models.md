@@ -6,8 +6,8 @@ status: stable
 tags: [models, reasoning, thinking, cli, mcp, spi]
 generated:
   by: process:harness-detection
-  at: "2026-12-31T08:45:00Z"
-stale_after: "2027-06-30T08:45:00Z"
+  at: "2027-01-02T04:00:00Z"
+stale_after: "2027-07-02T04:00:00Z"
 ---
 
 # Model discovery for pickers and integrations
@@ -37,6 +37,22 @@ Starting in 0.9.0, call `harness-discovery@1` operation `list-models` with `{"ha
 The probe sends one `models.list` request to the installed CLI over JSON-RPC stdio. It opens no chat session and sends no prompt. It keeps the exact CLI selector on the Copilot route, including aliases such as `auto` when listed. Decision models and models disabled by policy are excluded. Effort choices and defaults come from each model. A default appears only when it matches a reported choice.
 
 Without a CLI, the result is `unavailable` with `no-cli` even if an editor is configured. An explicit login failure returns `signed-out`. A denied request returns `unavailable`, and an empty catalog returns `unreported`. After signing in or switching accounts, use `refresh` to replace the cached result for the current profile.
+
+## Apple's on-device models
+
+From 0.10.0, macOS has a `local` source with the ID `apple`. Send `{"harnessIds":["apple"],"mode":"refresh"}` to `list-models` to check it. The models come with macOS, work offline and cost nothing.
+
+| Model ID | `capabilities.kind` | Use it through | Listed when |
+| --- | --- | --- | --- |
+| `system` | `chat` | The Foundation Models framework or `/usr/bin/fm` | `fm available` reports the model as available |
+| `nl-contextual-embedding` | `embedding` | `NLContextualEmbedding` | Its files are on the Mac |
+| `nl-sentence-embedding` | `embedding` | `NLEmbedding` | macOS includes it for English |
+
+- **`system` can be missing although apps can use it.** `fm` answers only after an administrator accepts Apple's terms once with `sudo fm license`. In Swift, check `SystemLanguageModel.default.availability` as well.
+- **Store `resolvedId` with your vectors.** For `nl-contextual-embedding` it identifies the exact model. If it changes, calculate the vectors again.
+- **Embedding models can't chat.** Show only `chat` rows in a chat picker.
+
+The probe runs `/usr/bin/osascript` and `/usr/bin/fm` by full path, because other programs are also named `fm`. It downloads nothing and sends no text to a model. On other systems the source is `absent`.
 
 ## Compact MCP views
 
@@ -134,7 +150,7 @@ The top level contains `ok: true`, `schemaVersion: 1` and `harnesses[]`. An indi
 
 | Field on each harness | Meaning |
 | --- | --- |
-| `id`, `kind`, `catalogSource` | Catalog ID, `harness` or `local`, and the winning definition layer. Fresh static SPI contributions override bundled and remote entries. Custom definitions win last. Pi, Ollama and LM Studio have native fallbacks when absent from the catalog. |
+| `id`, `kind`, `catalogSource` | Catalog ID, `harness` or `local`, and the winning definition layer. Fresh static SPI contributions override bundled and remote entries. Custom definitions win last. Pi, Apple, Ollama and LM Studio have native fallbacks when absent from the catalog. |
 | `installation`, `binaries`, `app`, `configured` | Strongest evidence in order of `cli`, `app`, `config-only`, `absent`. Binary names and the two flags preserve overlapping signals. A config directory alone cannot launch a probe. |
 | `status`, `reason` | `reported` has model rows. `signed-out` requires an explicit sign-in failure. `unavailable` covers a missing CLI, an offline engine, invalid output, timeouts and failures. `unreported` means an empty list or cache miss. `unsupported` means no native adapter. `reason` is a short code or null. |
 | `scope`, `source` | `user`, `isolated` or `local` and the exact adapter operation. Both are null without a probe result. An isolated list may omit custom routes. |

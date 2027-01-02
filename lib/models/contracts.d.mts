@@ -51,7 +51,7 @@ export interface Model {
 }
 export type Source = 'codex.debug.models' | 'claude.initialize' | 'gemini.list-models' | 'copilot.models.list'
   | 'agy.models' | 'kiro.list-models' | 'opencode.model.list' | 'opencode.models'
-  | 'pi.get_available_models' | 'pi.list-models' | 'ollama.tags' | 'lms.ls';
+  | 'pi.get_available_models' | 'pi.list-models' | 'ollama.tags' | 'lms.ls' | 'apple.models';
 export type Failure = 'timeout' | 'output-limit' | 'invalid-response' | 'failed' | 'offline';
 export interface Inventory {
   readonly scope: 'user' | 'isolated' | 'local' | null;

@@ -1,7 +1,7 @@
 {
   "name": "harness-detection",
   "displayName": "Harness Detection",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "headline": "Find the coding tools on your machine",
   "summary": "See which coding tools are installed, which models they report and which reasoning settings each model supports.",
   "marketplace": "Helms-AI/marketplace",
@@ -88,6 +88,11 @@
     }
   ],
   "releases": [
+    {
+      "version": "0.10.0",
+      "date": "2027-01-01",
+      "summary": "Find Apple's on-device models on a Mac: the chat model and the two text search models, each listed only when it is ready to use."
+    },
     {
       "version": "0.9.0",
       "date": "2026-12-31",

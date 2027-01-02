@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.0 (2027-01-01)
+
+- Find Apple's on-device models on a Mac: the chat model and the two text search models, each listed only when it is ready to use.
+
 ## 0.9.0 (2026-12-31)
 
 - Discover GitHub Copilot CLI models and preserve their exact selectors, reasoning effort choices and defaults in cached pickers.
